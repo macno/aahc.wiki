@@ -9,7 +9,7 @@
  AAHC
     .use(this)
     .as("MyCoolApp/2.0")
-    .toGet("http://test.fluidware.it/")
+    .toGet("http://aahc.fluidware.it/")
     .into(
         new StringResponse() {
             @Override
@@ -29,7 +29,7 @@ File outFile = new File("/path/to/your/bigfile.zip");
 
 AAHC
     .use(this)
-    .toGet("http://test.fluidware.it/bigfile.zip")
+    .toGet("http://aahc.fluidware.it/bigfile.zip")
     .into(
         new FileResponse(outFile) {
             @Override
@@ -48,7 +48,7 @@ final File outFile = new File("/path/to/your/localfile.zip");
 
 AAHC
     .use(this)
-    .toGet("http://test.fluidware.it/remote.zip")
+    .toGet("http://aahc.fluidware.it/assets/128K.zip")
     .ifModified(outFile.exists() ? outFile.lastModified() : 0)
     .into(
         new FileResponse(outFile) {
@@ -73,7 +73,7 @@ Fetching big file and beeing notified of progress
 File zip = new File(getFilesDir(),"big.zip");
 AAHC
         .use(this)
-        .toGet("http://test.fluidware.it/big-file.zip")
+        .toGet("http://aahc.fluidware.it/5M.zip")
         .whileProgress(new AAHC.ProgressListener() {
 
             private long total = 0;
