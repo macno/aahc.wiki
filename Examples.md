@@ -29,7 +29,7 @@ File outFile = new File("/path/to/your/bigfile.zip");
 
 AAHC
     .use(this)
-    .toGet("http://aahc.fluidware.it/bigfile.zip")
+    .toGet("http://aahc.fluidware.it/1M.zip")
     .into(
         new FileResponse(outFile) {
             @Override
